@@ -8,7 +8,7 @@
 <title>Chicken rice on a linear city</title>
 <meta name="claude:search" content="An interactive Hotelling linear city model for two food courts, The Deck and TechnoEdge. Sliders change each stall's price and chicken rice quality, and a line chart shows where the indifferent student stands and how many students each stall wins. Also known as a spatial competition or linear city demo.">
 <style>
-:root{--bg:#1f0f12;--ink:#fadbdf;--mute:#e4bdc2;--card:#2c1b1e;--line:#5b3f44;--deck:#ffb2bf;--te:#f77b00;--me:#fadbdf;--accent:#ffb2bf}
+:root{--bg:#1f0f12;--ink:#fadbdf;--mute:#e4bdc2;--card:#2c1b1e;--line:#5b3f44;--deck:#ffb2bf;--te:#f77b00;--me:#fadbdf;--accent:#cbce00}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,.big b{font-family:'Hanken Grotesk',Inter,sans-serif}
@@ -102,8 +102,8 @@ function draw(){
   svg.innerHTML=
    '<rect x="50" y="60" width="'+(sx(x)-50)+'" height="22" rx="4" fill="var(--deck)" opacity=".85"/>'+
    '<rect x="'+sx(x)+'" y="60" width="'+(650-sx(x))+'" height="22" rx="4" fill="var(--te)" opacity=".85"/>'+
-   '<line x1="'+sx(x)+'" x2="'+sx(x)+'" y1="48" y2="94" stroke="var(--ink)" stroke-width="3"/>'+
-   '<text x="'+sx(x)+'" y="40" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="600">x* = '+f(raw,2)+'</text>'+
+   '<line x1="'+sx(x)+'" x2="'+sx(x)+'" y1="48" y2="94" stroke="var(--accent)" stroke-width="3"/>'+
+   '<text x="'+sx(x)+'" y="40" text-anchor="middle" font-size="13" fill="var(--accent)" font-weight="700">x* = '+f(raw,2)+'</text>'+
    '<text x="50" y="150" text-anchor="start" font-size="13" fill="var(--deck)" font-weight="600">The Deck, 0 min</text>'+
    '<text x="650" y="150" text-anchor="end" font-size="13" fill="var(--te)" font-weight="600">TechnoEdge, 10 min</text>'+
    [0,2,4,6,8,10].map(v=>'<text x="'+sx(v)+'" y="108" text-anchor="middle" font-size="11" fill="var(--mute)">'+v+'</text>').join('');

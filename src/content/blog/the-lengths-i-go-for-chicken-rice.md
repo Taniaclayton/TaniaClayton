@@ -27,7 +27,7 @@ where a is where the Deck is located and b is where TechnoEdge is, both measured
 Everyone standing to the left of $x^{*}$ walks to the Deck (A), and everyone to the right goes to TechnoEdge (B).
 
 <iframe
-  src="/TaniaClayton/animations/chicken-rice-linear-city.html"
+  src="/TaniaClayton/animations/chicken-rice-linear-city.html?v=3"
   title="Interactive Hotelling linear city: sliders for price, quality and walking cost move the indifferent student between the Deck and TechnoEdge"
   class="post-embed"
   loading="lazy"
@@ -45,6 +45,6 @@ To explain the formula’s components, I will give some intuition on what each p
 
 The Deck needs S\$2 of “effective” advantage to win me back, and price and quality are interchangeable in the formula. Each S\$1 is worth about 1.9 minutes of $x^{*}$. So the Deck can either cut its price or improve its quality and I miiiight actually come back.
 
-Sources: Prof Zhang Lecture notes from Intermediate microeconomics ECA5101 AY2026/27 Sem 1
+Sources: Prof. Zhang Lecture notes from Intermediate microeconomics ECA5101 AY2026/27 Sem 1
 
 *Claude was used to code the animation.*
