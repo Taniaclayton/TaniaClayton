@@ -6,11 +6,15 @@ tags: ["Microeconomics"]
 draft: false
 ---
 
-In my first semester at NUS, as all economics students do, we learnt about the linear Hotelling model. We have a linear city of length 1 and 2 firms selling homogenous goods, and the firms choose where to locate to maximize profits. Toootally realistic (apart from the maximize-profits part, of course). Jokes aside, I do realize the simplification is needed to understand spatial differentiation.
+In my first semester at NUS, as all economics students do, we learnt about the linear Hotelling model. There is a linear city of length 1 and 2 firms selling homogenous goods, and they choose where to locate to maximize profits. Toootally realistic (apart from the maximize-profits part, of course). Jokes aside, I do realize the simplification is needed to understand spatial differentiation.
 
-That very same day, I skipped lunch because I woke up at 1 pm for my 2 pm class. Starved after class, I needed my favorite Hainanese chicken rice, an everyday staple for me. As a naïve, new FASS student, I went to the Deck and got my chicken rice (with extra chicken for protein). Oh, I was so excited! I can’t even begin to explain how the aromatic chicken and the oyster sauce bok choy made my stomach grumble.
+That very same day, I skipped lunch because I woke up at 1 pm for my 2 pm class. By the time class ended I was starving, and I needed my favorite Hainanese chicken rice, an everyday staple for me.
 
-Much to my disappointment, it was just full of bones. And if you know how serious I am about my chicken rice, you’d understand how let down and upset I was. I sadly finished my meal and, of course, started thinking about everything else going on in my life, which made me sadder. For example, the micro lecture I had just come from, where everything seemed to fly over my head.
+As a naïve, new FASS student, I went to the Deck and got my chicken rice (with extra chicken for protein). I was so excited. The aromatic chicken and the oyster sauce bok choy made my stomach grumble.
+
+Much to my disappointment, it was just full of bones. If you know how serious I am about my chicken rice, you’d understand how let down I was.
+
+I sadly finished my meal and, of course, started thinking about everything else going on in my life, like the micro lecture where everything flew over my head.
 
 But hey, didn’t the Hotelling model talk about homogenous goods? Alright, homogenous chicken rice. Hmm (stay with me). TechnoEdge is, well, approximately located at a linear distance from the Deck.
 
@@ -20,7 +24,9 @@ Oh, wow, a thought experiment.
 
 So, the next day, I woke up earlier than 1 pm and went to TechnoEdge to get my chicken rice, and boy oh boy, lives were changed. Not only did it not have so many bones, but it also tasted immaculate. I haven’t been to the Deck ever since.
 
-So now I’ve set up a linear Hotelling model with the Deck and TechnoEdge at either end, selling quality-differentiated products. If I may, for the purpose of this article, assign a higher value for quality/taste to TechnoEdge’s chicken rice: it would move me (an indifferent consumer) more towards the Deck. The formula looks like this once we add a parameter for quality:
+So now I’ve set up a linear Hotelling model with the Deck and TechnoEdge at either end, selling quality-differentiated products.
+
+If I may, for the purpose of this article, assign a higher value for quality/taste to TechnoEdge’s chicken rice: it would move me (an indifferent consumer) more towards the Deck. The formula looks like this once we add a parameter for quality:
 
 $$
 P_A - q_A + t\,(x-a)^2 \;=\; P_B - q_B + t\,(x-b)^2
