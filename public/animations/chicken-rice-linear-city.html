@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicken rice on a linear city</title>
+<meta name="claude:search" content="An interactive Hotelling linear city model for two food courts, The Deck and TechnoEdge. Sliders change each stall's price and chicken rice quality, and a line chart shows where the indifferent student stands and how many students each stall wins. Also known as a spatial competition or linear city demo.">
+<style>
+:root{--bg:#fbf8f3;--ink:#2b2622;--mute:#7a7066;--card:#fff;--line:#e5ddd2;--deck:#2f6f8f;--te:#d4683a;--me:#2b2622}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1917;--ink:#f0e9e0;--mute:#a79c90;--card:#26211e;--line:#3a332e;--deck:#6bb5d6;--te:#f0915f;--me:#f0e9e0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Where does the indifferent student stand?</h1>
+<p class="sub">The Deck is at 0 minutes, TechnoEdge at 10. Move the sliders and watch the dividing line shift. Starting values are my own numbers.</p>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.big{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.big div{flex:1;min-width:150px}
+.big b{font-size:1.9rem;display:block;line-height:1.1}
+.big span{color:var(--mute);font-size:.85rem}
+#verdict{font-weight:600;margin:10px 0 0}
+svg{width:100%;height:auto;display:block}
+</style>
+<section class="card">
+<div class="big">
+<div><b id="xout"></b><span>indifferent student, minutes from the Deck</span></div>
+<div><b id="shareA" style="color:var(--deck)"></b><span>of students choose the Deck</span></div>
+<div><b id="shareB" style="color:var(--te)"></b><span>choose TechnoEdge</span></div>
+</div>
+<svg id="line" viewBox="0 0 700 170" role="img" aria-label="The walking route from the Deck to TechnoEdge, split at the indifferent student"></svg>
+
+</section>
+
+<style>
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+@media (max-width:560px){.ctl{grid-template-columns:1fr}}
+label{display:block;font-size:.9rem}
+label span{display:flex;justify-content:space-between;margin-bottom:2px}
+input[type=range]{width:100%}
+h2{font-size:1rem;margin:0 0 10px}
+.deck h2{color:var(--deck)}.te h2{color:var(--te)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.88rem;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+</style>
+
+
+<section class="ctl">
+<div class="card deck">
+<h2>The Deck (A)</h2>
+<label><span>Price P<sub>A</sub> <b id="vPA"></b></span><input type="range" id="PA" min="2" max="10" step="0.1" value="6.5"></label>
+<label><span>Quality q<sub>A</sub> (S$) <b id="vqA"></b></span><input type="range" id="qA" min="0" max="5" step="0.1" value="0"></label>
+</div>
+<div class="card te">
+<h2>TechnoEdge (B)</h2>
+<label><span>Price P<sub>B</sub> <b id="vPB"></b></span><input type="range" id="PB" min="2" max="10" step="0.1" value="6.5"></label>
+<label><span>Quality q<sub>B</sub> (S$) <b id="vqB"></b></span><input type="range" id="qB" min="0" max="5" step="0.1" value="2"></label>
+</div>
+<div class="card" style="grid-column:1/-1">
+<h2>Walking</h2>
+<div>
+<label><span>Walking cost t (S$ per minute&sup2;) <b id="vt"></b></span><input type="range" id="t" min="0.005" max="0.1" step="0.001" value="0.027"></label>
+</div>
+
+</div>
+</section>
+
+<style>
+.math{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto;line-height:1.8}
+</style>
+
+</main>
+
+<script>
+const $=i=>document.getElementById(i);
+const A=0,B=10;
+const f=(n,d=2)=>Number(n).toFixed(d);
+function draw(){
+  const PA=+$('PA').value,PB=+$('PB').value,qA=+$('qA').value,qB=+$('qB').value,t=+$('t').value;
+  $('vPA').textContent='S$'+f(PA);$('vPB').textContent='S$'+f(PB);
+  $('vqA').textContent=f(qA);$('vqB').textContent=f(qB);
+  $('vt').textContent=f(t,3);
+  const raw=(A+B)/2+((PB-PA)-(qB-qA))/(2*t*(B-A));
+  const x=Math.max(0,Math.min(10,raw));
+  $('xout').textContent=f(raw,2);
+  $('shareA').textContent=Math.round(x*10)+'%';
+  $('shareB').textContent=Math.round(100-x*10)+'%';
+  const sx=v=>50+v*60;
+  const svg=$('line');
+  svg.innerHTML=
+   '<rect x="50" y="60" width="'+(sx(x)-50)+'" height="22" rx="4" fill="var(--deck)" opacity=".85"/>'+
+   '<rect x="'+sx(x)+'" y="60" width="'+(650-sx(x))+'" height="22" rx="4" fill="var(--te)" opacity=".85"/>'+
+   '<line x1="'+sx(x)+'" x2="'+sx(x)+'" y1="48" y2="94" stroke="var(--ink)" stroke-width="3"/>'+
+   '<text x="'+sx(x)+'" y="40" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="600">x* = '+f(raw,2)+'</text>'+
+   '<text x="50" y="150" text-anchor="start" font-size="13" fill="var(--deck)" font-weight="600">The Deck, 0 min</text>'+
+   '<text x="650" y="150" text-anchor="end" font-size="13" fill="var(--te)" font-weight="600">TechnoEdge, 10 min</text>'+
+   [0,2,4,6,8,10].map(v=>'<text x="'+sx(v)+'" y="108" text-anchor="middle" font-size="11" fill="var(--mute)">'+v+'</text>').join('');
+}
+document.addEventListener('input',draw);
+draw();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
